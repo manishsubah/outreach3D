@@ -28,12 +28,9 @@ prisma/*.db-shm
 *.sqlite
 *.sqlite3
 
-# Impeccable local/runtime artifacts
-.impeccable/config.local.json
-.impeccable/hook.cache.json
-.impeccable/mocks/
-.impeccable/questions/
-.impeccable/review/
+# Impeccable design-tool working files (never commit)
+.impeccable/
+PRODUCT.md
 
 # Logs & OS files
 *.log
