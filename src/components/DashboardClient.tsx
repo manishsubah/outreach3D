@@ -2,7 +2,7 @@
 
 import React, { useEffect, useId, useState } from "react";
 import dynamic from "next/dynamic";
-import { Check, Pause, Play, Plus, Send, Upload } from "lucide-react";
+import { Check, Moon, Pause, Play, Plus, Send, Sun, Upload } from "lucide-react";
 
 const MarketGlobe3D = dynamic(() => import("@/components/three/MarketGlobe3D"), {
   ssr: false,
@@ -152,6 +152,7 @@ function Stat({ label, value, tone }: { label: string; value: number; tone?: str
 
 export default function DashboardClient() {
   const [loading, setLoading] = useState(true);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [creditBalance, setCreditBalance] = useState(30.0);
   const [project, setProject] = useState<ProjectData | null>(null);
   const [domainInput, setDomainInput] = useState("larksilk.com");
@@ -203,8 +204,23 @@ export default function DashboardClient() {
   }
 
   useEffect(() => {
+    const saved = window.localStorage.getItem("outreach3d-theme");
+    if (saved === "dark" || saved === "light") {
+      setTheme(saved);
+      document.documentElement.dataset.theme = saved;
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      setTheme("dark");
+      document.documentElement.dataset.theme = "dark";
+    }
     loadWorkspace();
   }, []);
+
+  function toggleTheme() {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    window.localStorage.setItem("outreach3d-theme", next);
+  }
 
   const campaigns = project?.campaigns ?? [];
   const selected = campaigns.find((c) => c.id === selectedId) ?? campaigns[0] ?? null;
@@ -488,7 +504,7 @@ export default function DashboardClient() {
               {analyzing ? "Analyzing" : "Run GTM analysis"}
             </button>
           </form>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-5">
             <Switch
               label="Autopilot"
               checked={project.autopilotEnabled}
@@ -499,6 +515,24 @@ export default function DashboardClient() {
               checked={project.autoReplyEnabled}
               onChange={(v) => toggleProjectSetting("autoReplyEnabled", v)}
             />
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+              className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-line-strong bg-surface px-3 text-sm font-medium text-ink transition-colors hover:border-cobalt hover:text-cobalt"
+            >
+              {theme === "light" ? (
+                <>
+                  <Moon className="h-4 w-4" aria-hidden="true" />
+                  Dark
+                </>
+              ) : (
+                <>
+                  <Sun className="h-4 w-4" aria-hidden="true" />
+                  Light
+                </>
+              )}
+            </button>
           </div>
         </header>
 
@@ -681,7 +715,7 @@ export default function DashboardClient() {
                     <p className="text-sm text-ink-3">Drag to rotate</p>
                   </div>
                   <div className="my-4 min-h-[320px] flex-1 overflow-hidden rounded-md border border-line bg-ground">
-                    <MarketGlobe3D />
+                    <MarketGlobe3D theme={theme} />
                   </div>
                   <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-2">
                     <li className="flex items-center gap-2">

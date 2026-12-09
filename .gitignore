@@ -37,3 +37,6 @@ PRODUCT.md
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# TypeScript build cache
+*.tsbuildinfo

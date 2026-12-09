@@ -1,47 +1,92 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: light;
+  --ground: #f8f6f2;
+  --surface: #fffefb;
+  --line: #e5e0d8;
+  --line-strong: #d6d0c4;
+  --ink: #1c1917;
+  --ink-2: #57534e;
+  --ink-3: #6b6560;
+  --rail: #1e1b18;
+  --rail-line: #37322c;
+  --rail-ink: #ece8e1;
+  --rail-muted: #b3ada5;
+  --cobalt: #1d4ed8;
+  --cobalt-deep: #1e40af;
+  --cobalt-soft: #e9effc;
+  --sage: #15803d;
+  --sage-soft: #e6f2e9;
+  --amber: #b45309;
+  --amber-soft: #fbf1de;
+  --selection-bg: #cfdcf9;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #141210;
+  --surface: #1c1917;
+  --line: #2e2925;
+  --line-strong: #443d36;
+  --ink: #f5f2ec;
+  --ink-2: #cbc5bc;
+  --ink-3: #9c958c;
+  --rail: #0d0c0a;
+  --rail-line: #292522;
+  --rail-ink: #f2eee7;
+  --rail-muted: #9c958c;
+  --cobalt: #3b82f6;
+  --cobalt-deep: #2563eb;
+  --cobalt-soft: #172554;
+  --sage: #4ade80;
+  --sage-soft: #132a1e;
+  --amber: #fbbf24;
+  --amber-soft: #2e200d;
+  --selection-bg: #1e3a8a;
+}
+
 @theme inline {
   --font-sans: var(--font-body-face), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-display-face), ui-serif, Georgia, serif;
 
-  --color-ground: #f8f6f2;
-  --color-surface: #fffefb;
-  --color-line: #e5e0d8;
-  --color-line-strong: #d6d0c4;
-  --color-ink: #1c1917;
-  --color-ink-2: #57534e;
-  --color-ink-3: #6b6560;
-  --color-rail: #1e1b18;
-  --color-rail-line: #37322c;
-  --color-rail-ink: #ece8e1;
-  --color-rail-muted: #b3ada5;
-  --color-cobalt: #1d4ed8;
-  --color-cobalt-deep: #1e40af;
-  --color-cobalt-soft: #e9effc;
-  --color-sage: #15803d;
-  --color-sage-soft: #e6f2e9;
-  --color-amber: #b45309;
-  --color-amber-soft: #fbf1de;
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rail: var(--rail);
+  --color-rail-line: var(--rail-line);
+  --color-rail-ink: var(--rail-ink);
+  --color-rail-muted: var(--rail-muted);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-deep: var(--cobalt-deep);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
 }
 
 @layer base {
   html {
-    color-scheme: light;
-    background: var(--color-ground);
-    scrollbar-color: var(--color-line-strong) transparent;
+    background: var(--ground);
+    scrollbar-color: var(--line-strong) transparent;
   }
 
   body {
-    @apply bg-ground text-ink font-sans antialiased;
+    @apply bg-ground text-ink font-sans antialiased transition-colors duration-200;
   }
 
   ::selection {
-    background: #cfdcf9;
-    color: var(--color-ink);
+    background: var(--selection-bg);
+    color: var(--ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cobalt);
+    outline: 2px solid var(--cobalt);
     outline-offset: 2px;
   }
 }
