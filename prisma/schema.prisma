@@ -1,0 +1,102 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id            String    @id @default(cuid())
+  name          String
+  creditBalance Float     @default(30.0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  projects      Project[]
+}
+
+model Project {
+  id                 String       @id @default(cuid())
+  organizationId     String
+  organization       Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  domain             String
+  businessSummary    String?
+  senderName         String?
+  dailyBudgetUsd     Float        @default(25.0)
+  monthlyCapUsd      Float?
+  autopilotEnabled   Boolean      @default(true)
+  autoReplyEnabled   Boolean      @default(true)
+  autoReplyDelayMins Int          @default(15)
+  status             String       @default("ready")
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  campaigns          Campaign[]
+  mailboxes          Mailbox[]
+}
+
+model Campaign {
+  id              String   @id @default(cuid())
+  projectId       String
+  project         Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  name            String
+  status          String   @default("discovery")
+  fitScore        Int      @default(85)
+  offer           String?
+  customerProblem String?
+  targetGeo       String?
+  sampleEmail     String?
+  copyMode        String   @default("my_copy")
+  customSubject   String   @default("{{company_name}} x Quick question")
+  customBody      String   @default("Hi {{first_name}},\n\nNoticed {{company_name}} is expanding quickly this quarter. We help teams run outbound at $0.04 per email with no mailbox setup.\n\nWorth a 10-minute call this week?")
+  dailyLimitUsd   Float    @default(10.0)
+  costPerLeadUsd  Float    @default(1.85)
+  emailsSent      Int      @default(0)
+  warmLeadsCount  Int      @default(0)
+  meetingsBooked  Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  leads           Lead[]
+}
+
+model Lead {
+  id            String         @id @default(cuid())
+  campaignId    String
+  campaign      Campaign       @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  fullName      String
+  role          String
+  companyName   String
+  companyDomain String
+  email         String
+  verified      Boolean        @default(true)
+  fitScore      Int            @default(84)
+  status        String         @default("queued")
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  messages      EmailMessage[]
+}
+
+model EmailMessage {
+  id          String   @id @default(cuid())
+  leadId      String
+  lead        Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  direction   String
+  subject     String
+  body        String
+  copyVariant String   @default("ai")
+  sentAt      DateTime @default(now())
+}
+
+model Mailbox {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  address   String   @unique
+  domain    String
+  type      String   @default("Shared")
+  status    String   @default("Sending")
+  inboxRate Float    @default(97.4)
+  dailySent Int      @default(0)
+  dailyCap  Int      @default(40)
+  createdAt DateTime @default(now())
+}
